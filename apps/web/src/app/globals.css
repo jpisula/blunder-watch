@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-latin-ext.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-latin-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+:root {
+  color-scheme: light;
+  --accent: #fa4b24;
+  --paper: #f8f9fb;
+  --ink: #101722;
+  --muted: #596575;
+  --surface: #fff;
+  --line: #e1e6ed;
+  --tile-a: #fff;
+  --tile-b: #dce3ec;
+  --edge: #bcc6d4;
+  --seam: #d4dce7;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #10141c;
+  --ink: #f6f7fa;
+  --muted: #a9b5c6;
+  --surface: #151b25;
+  --line: #293343;
+  --tile-a: #455267;
+  --tile-b: #293445;
+  --edge: #17202e;
+  --seam: #283447;
+}
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+.shell {
+  width: min(1200px, 92%);
+  margin-inline: auto;
+}
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  height: 76px;
+}
+.brand {
+  gap: 6px;
+  font:
+    800 clamp(1.13rem, 4vw, 1.5rem)/1 'Manrope',
+    sans-serif;
+  letter-spacing: -0.062em;
+}
+.brand img {
+  width: 1.42em;
+}
+.theme,
+.language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  cursor: pointer;
+  border-radius: 12px;
+}
+.theme {
+  width: 44px;
+}
+.theme:hover,
+.language:hover {
+  background: var(--paper);
+}
+.rule {
+  height: 20px;
+  width: 1px;
+  background: var(--line);
+}
+.language {
+  position: relative;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  padding-inline: 9px;
+}
+.language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.flag {
+  width: 22px;
+  height: 15px;
+  background: linear-gradient(white 50%, #dc143c 50%);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #8e97a833;
+}
+.flag.en {
+  background:
+    linear-gradient(transparent 40%, #c8102e 40% 60%, transparent 60%),
+    linear-gradient(90deg, transparent 43%, #c8102e 43% 57%, transparent 57%),
+    linear-gradient(transparent 33%, white 33% 67%, transparent 67%),
+    linear-gradient(90deg, transparent 38%, white 38% 62%, transparent 62%),
+    linear-gradient(
+      33deg,
+      transparent 43%,
+      white 43% 48%,
+      #c8102e 48% 52%,
+      white 52% 57%,
+      transparent 57%
+    ),
+    linear-gradient(
+      -33deg,
+      transparent 43%,
+      white 43% 48%,
+      #c8102e 48% 52%,
+      white 52% 57%,
+      transparent 57%
+    ),
+    #012169;
+}
+.skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 1rem;
+  background: var(--surface);
+  padding: 12px;
+  transform: translateY(-180%);
+  z-index: 1;
+}
+.skip:focus {
+  transform: none;
+}
+:focus-visible,
+.language:focus-within {
+  outline: 3px solid #2872db;
+  outline-offset: 3px;
+}
+#content:focus {
+  outline: none;
+}
+.welcome {
+  padding: 1.8rem 1rem 4rem;
+}
+.board-art {
+  width: min(26rem, 85vw);
+  height: auto;
+  margin: 0 auto 1.35rem;
+}
+.tiles {
+  filter: drop-shadow(0 13px 12px rgb(23 39 61 / 0.11));
+}
+.hero-knight {
+  filter: drop-shadow(0 3px 0 #c23a17);
+}
+.welcome h1 {
+  font:
+    800 clamp(2rem, 4vw, 3rem)/1.17 'Manrope',
+    sans-serif;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.welcome h1 span {
+  color: var(--accent);
+}
+.welcome p {
+  margin-block-start: 0.8rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  text-wrap: balance;
+}
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding-block: 22px;
+}
+footer small {
+  font-size: 0.82rem;
+}
+.environment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.environment::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+@media (max-width: 480px) {
+  .site-header {
+    height: 64px;
+  }
+  .controls {
+    gap: 4px;
+  }
+  .language {
+    padding-inline: 6px;
+    gap: 5px;
+  }
+  .brand {
+    gap: 3px;
+  }
+  .rule {
+    display: none;
+  }
+  footer small {
+    font-size: 0.73rem;
+  }
+}
+@media (max-height: 600px) {
+  .board-art {
+    width: 12rem;
+    margin-bottom: 0.75rem;
+  }
+  .welcome {
+    padding-block: 1.25rem;
+  }
+}

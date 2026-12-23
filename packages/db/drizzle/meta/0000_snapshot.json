@@ -1,0 +1,141 @@
+{
+  "id": "abad85f1-c217-4d7d-b6d7-ad67f3ee436d",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.players": {
+      "name": "players",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "fide_id": {
+          "name": "fide_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "players_fide_id_unique": {
+          "name": "players_fide_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "fide_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "players_fide_id_positive": {
+          "name": "players_fide_id_positive",
+          "value": "\"players\".\"fide_id\" > 0"
+        },
+        "players_name_present": {
+          "name": "players_name_present",
+          "value": "\"players\".\"name\" ~ '[^[:space:]]'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.rating_snapshots": {
+      "name": "rating_snapshots",
+      "schema": "",
+      "columns": {
+        "player_id": {
+          "name": "player_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "time_control": {
+          "name": "time_control",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "period": {
+          "name": "period",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rating": {
+          "name": "rating",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "rating_snapshots_player_id_players_id_fk": {
+          "name": "rating_snapshots_player_id_players_id_fk",
+          "tableFrom": "rating_snapshots",
+          "tableTo": "players",
+          "columnsFrom": [
+            "player_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "rating_snapshots_player_id_time_control_period_pk": {
+          "name": "rating_snapshots_player_id_time_control_period_pk",
+          "columns": [
+            "player_id",
+            "time_control",
+            "period"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "rating_snapshots_month_start": {
+          "name": "rating_snapshots_month_start",
+          "value": "extract(day from \"rating_snapshots\".\"period\") = 1"
+        },
+        "rating_snapshots_time_control": {
+          "name": "rating_snapshots_time_control",
+          "value": "\"rating_snapshots\".\"time_control\" in ('classical', 'rapid', 'blitz')"
+        },
+        "rating_snapshots_rating_positive": {
+          "name": "rating_snapshots_rating_positive",
+          "value": "\"rating_snapshots\".\"rating\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

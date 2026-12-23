@@ -1,0 +1,2 @@
+ALTER TABLE "rating_snapshots" DROP CONSTRAINT "rating_snapshots_month_start";--> statement-breakpoint
+ALTER TABLE "rating_snapshots" ADD CONSTRAINT "rating_snapshots_month_start" CHECK (isfinite("rating_snapshots"."period") and extract(day from "rating_snapshots"."period") = 1);

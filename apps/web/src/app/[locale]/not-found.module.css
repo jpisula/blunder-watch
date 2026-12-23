@@ -1,0 +1,81 @@
+.missing {
+  --number-face: #202c3f;
+  --number-base: #0e1621;
+  width: min(100%, 48rem);
+  padding: clamp(1.75rem, 4vh, 3rem) 1rem clamp(2.5rem, 7vh, 5rem);
+  text-align: center;
+}
+:global(html[data-theme='dark']) .missing {
+  --number-face: #f7f9ff;
+  --number-base: #a1aec4;
+}
+.missing > svg {
+  width: min(100%, 35rem, 68vh);
+  height: auto;
+  margin: 0 auto 1.65rem;
+}
+.missing h1 {
+  font:
+    800 clamp(1.75rem, 4.2vw, 3rem)/1.14 'Manrope',
+    sans-serif;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.missing h1 [aria-hidden] {
+  color: var(--accent);
+}
+.missing p {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  text-wrap: balance;
+}
+.home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.35rem;
+  min-height: 3rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  border-radius: 0.85rem;
+  box-shadow: 0 4px 10px rgb(15 23 42 / 0.08);
+}
+.home:hover {
+  background: color-mix(in srgb, var(--ink) 88%, var(--paper));
+}
+.home:focus-visible {
+  outline-offset: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home svg {
+    transition: transform 0.18s ease-out;
+  }
+  .home:hover svg {
+    transform: translateX(-3px);
+  }
+}
+@media (max-width: 480px) {
+  .missing > svg {
+    margin-bottom: 1.25rem;
+  }
+  .missing p {
+    max-width: 26ch;
+    margin-inline: auto;
+  }
+}
+@media (max-height: 590px) {
+  .missing > svg {
+    width: min(100%, 17rem);
+    margin-bottom: 1rem;
+  }
+  .missing {
+    padding-block: 1.5rem;
+  }
+  .home {
+    margin-top: 1rem;
+  }
+}

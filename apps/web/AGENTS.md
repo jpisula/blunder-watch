@@ -1,0 +1,10 @@
+# Web · Next.js App Router
+
+Przeczytaj [instrukcję główną](../../AGENTS.md). Przed zmianami API frameworka sprawdź odpowiedni rozdział w `apps/web/node_modules/next/dist/docs/` zgodny z zainstalowaną wersją. W `next.config.ts` automatyczne aktualizowanie instrukcji agentów jest wyłączone. Aktualizując Next.js, sprawdź te opcje i wygenerowane typy tras.
+
+- `src/app` odpowiada za trasy, metadane, układ i HTTP. Domyślne są komponenty serwerowe. Ogranicz `'use client'` do interakcji. Do klienta przekazuj tylko potrzebne, serializowalne dane. Odczyty serwerowe współdziel przez funkcję aplikacyjną. Nie wysyłaj żądania do własnego Route Handlera podczas renderowania na serwerze.
+- `[locale]` przyjmuje języki z `src/i18n.ts`. Błędna ścieżka ma zwrócić rzeczywiste 404. Dodawaj komplet komunikatów i nazwy dostępności dla PL i EN. Przełącznik języka zachowuje ścieżkę zasobu, query i fragment. Zachowaj to zachowanie również na stronie 404. Dla nowych stron sprawdzaj język przed odczytem danych. Używaj `notFound()` wewnątrz layoutu, aby pozostał widoczny nagłówek.
+- Wspólny motyw odczytuje cookie `bw-theme` na serwerze. Brak lub nieprawidłowa wartość daje jasny motyw. Korzystaj ze zmiennych CSS w `src/app/globals.css`, lokalnych fontów i SVG. Nie uzależniaj podstawowego renderowania od CDN. Zachowaj licencje.
+- Zachowaj pojedynczy główny nagłówek, link do treści, widoczny fokus, dostępną nazwę, dotyk i klawiaturę. Rozróżnienie statusów wymaga także tekstu lub kształtu. Używaj rzeczywistych linków do nawigacji i przycisków do działań. Uwzględnij ograniczenie ruchu oraz powiększenie tekstu.
+- Przy endpointach waliduj wejście, zwracaj jawne statusy i typy wyników. Zachowaj `no-store` dla liveness i danych prywatnych. Nie otwieraj połączenia do bazy na ścieżce liveness. Zachowaj `noindex` na obu środowiskach.
+- Dla zmian konfiguracji wykonaj `pnpm --filter @blunderwatch/web test`. Dla UI i HTTP uruchom `pnpm test:e2e`, sprawdź nowe zachowanie w przeglądarce według [instrukcji testów](../../tests/AGENTS.md). Nie edytuj `.next` ani `next-env.d.ts`.

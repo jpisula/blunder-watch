@@ -1,0 +1,20 @@
+name: blunder-watch
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: blunderwatch
+      POSTGRES_PASSWORD: blunderwatch
+      POSTGRES_DB: blunderwatch_dev
+    ports:
+      - '127.0.0.1:54329:5432'
+    volumes:
+      - blunderwatch-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'blunderwatch', '-d', 'blunderwatch_dev']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  blunderwatch-data:

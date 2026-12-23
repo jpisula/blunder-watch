@@ -1,0 +1,12 @@
+**/.next
+**/.turbo
+**/dist
+**/coverage
+**/drizzle
+**/migrations
+**/next-env.d.ts
+**/test-results
+**/playwright-report
+pnpm-lock.yaml
+**/public/**
+**/*.woff2
